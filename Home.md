@@ -1,4 +1,4 @@
 Welcome to the rust-notes wiki!
 
-- [Background]
+- [Background](Background)
 - [Workflow]
