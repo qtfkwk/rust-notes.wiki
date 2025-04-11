@@ -80,3 +80,34 @@ You made a library crate and now you want to use it for something.
 2. For a combo crate, just create a `src/main.rs` or a `src/bin/whatever.rs`, add a main function and put your client code there.
    Consider adding a feature flag to make your binary optional.
 3. For a separate binary crate, change to the parent directory and create a new binary crate adjacent to your library crate via `cd .. && cargo new binary-crate-name` (replace `binary-crate-name` with the actual name you want).
+
+# Iterate
+
+1. Write a test, any test.
+   It can be a doctest, integration test, unit test, ... hell, even just write some client code.
+   Don't worry that the code you're calling doesn't even exist yet.
+2. Run it.
+   Yes it's going to fail.
+   The compiler tells you it can't compile because the function or whatever doesn't exist yet.
+3. Cool, now go write the most minimal bit of code you can write to make it compile and pass the test (or run correctly).
+4. Rinse, wash, repeat.
+5. Once the code is at a particular point (tests pass, at a release point, etc), add the changes via `git add` and commit via `git commit`.
+   Consider using another branch if you're just experimenting or working locally.
+   You can always edit your commits later via `git rebase` before you push.
+
+# Other checks and tests
+
+## cargo audit
+
+Run `cargo audit` (requires installing via `cargo install cargo-audit`) once it a while, especially after adding/updating dependencies.
+It checks if your dependencies have known potential or actual security issues.
+If so, it provides links to pages where the issue is discussed and usually provides suggestions, like be sure to use it in a certain way, or use a more up-to-date version, or use a different better newer crate.
+
+## cargo outdated
+
+Run `cargo outdated` (requires installing via `cargo install cargo-outdated`) once in a while, especially before releasing a new version of your crate.
+It check if your dependencies are up-to-date.
+If you're about to release a new version, chances are you want to not depend on older versions of upstream crates unless you have a good reason.
+If it reports any outdated crates, run `cargo update` to update them.
+Also consider installing `cargo-edit` and running `cargo upgrade` or `cargo update -i` to update top-level dependencies.
+If this breaks your crate (i.e. it fails to compile), it is likely that the update had a breaking change and you should update your code accordingly.
