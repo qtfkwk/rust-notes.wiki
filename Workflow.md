@@ -71,7 +71,7 @@ You made a binary crate that now has items that you want to reuse or make reusab
 
 Now you have either a combination binary/library crate or separate binary and library crates.
 
-## Library to binary crates
+## Library to binary
 
 You made a library crate and now you want to use it for something.
 
