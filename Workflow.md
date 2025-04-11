@@ -94,6 +94,7 @@ You made a library crate and now you want to use it for something.
 5. Once the code is at a particular point (tests pass, at a release point, etc), add the changes via `git add` and commit via `git commit`.
    Consider using another branch if you're just experimenting or working locally.
    You can always edit your commits later via `git rebase` before you push.
+6. If you're [publishing](#ready-to-publish), be sure to update your crate's version in `Cargo.toml` according to [semantic versioning](https://semver.org/).
 
 # Other checks and tests
 
@@ -123,3 +124,7 @@ If this breaks your crate (i.e. it fails to compile), it is likely that the upda
 - Use rustfmt to automatically format your code on save according to the default standard (or custom standard in `rustfmt.toml`)
 
 Recommend [Helix Editor](https://helix-editor.com) if you like terminal-mode editors like Vi, Vim, Neovim; otherwise [Visual Studio Code](https://code.visualstudio.com/) also works fairly well.
+
+# Ready to publish
+
+If you want to share your crate, whether a library, binary, or combination... head over to <https://crates.io>, log in via your GitHub account, create a token, login via `cargo login`, and then run `cargo publish`.
