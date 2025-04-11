@@ -86,7 +86,7 @@ You made a library crate and now you want to use it for something.
 1. Write a test, any test.
    It can be a doctest, integration test, unit test, ... hell, even just write some client code.
    Don't worry that the code you're calling doesn't even exist yet.
-2. Run it.
+2. Run it via either `cargo test` (or `cargo run`).
    Yes it's going to fail.
    The compiler tells you it can't compile because the function or whatever doesn't exist yet.
 3. Cool, now go write the most minimal bit of code you can write to make it compile and pass the test (or run correctly).
@@ -96,6 +96,11 @@ You made a library crate and now you want to use it for something.
    You can always edit your commits later via `git rebase` before you push.
 
 # Other checks and tests
+
+## cargo clippy
+
+This is a built-in linter that gives recommendations for your code that aren't preventing compilation, but are probably good ideas.
+Run it via `cargo clippy`.
 
 ## cargo audit
 
@@ -111,3 +116,10 @@ If you're about to release a new version, chances are you want to not depend on 
 If it reports any outdated crates, run `cargo update` to update them.
 Also consider installing `cargo-edit` and running `cargo upgrade` or `cargo update -i` to update top-level dependencies.
 If this breaks your crate (i.e. it fails to compile), it is likely that the update had a breaking change and you should update your code accordingly.
+
+# Use your editor well
+
+- Use rust-analyzer / LSP to provide IDE-like feedback in the editor
+- Use rustfmt to automatically format your code on save according to the default standard (or custom standard in `rustfmt.toml`)
+
+Recommend [Helix Editor](https://helix-editor.com) if you like terminal-mode editors like Vi, Vim, Neovim; otherwise [Visual Studio Code](https://code.visualstudio.com/) also works fairly well.
