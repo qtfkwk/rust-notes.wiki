@@ -146,3 +146,32 @@ If you want to share your crate, whether a library, binary, or combination... he
 ```bash
 git push
 ```
+
+# Versioning
+
+The default initial version is `0.1.0`, which means major version `0`, minor version `1`, patch version `0`.
+
+Going forward, in summary:
+
+> Given a version number MAJOR.MINOR.PATCH, increment the:
+>
+> 1. MAJOR version when you *make incompatible API changes*
+> 2. MINOR version when you *add functionality in a backward compatible manner*
+> 3. PATCH version when you *make backward compatible bug fixes*
+
+See <https://semver.org> for more information.
+
+# Changelog
+
+Recommend keeping a log of changes in a `CHANGELOG.md` file with the following format:
+
+```md
+# Changelog
+
+* 0.1.0 (YYYY-MM-DD): Initial release
+    * 0.1.1 (YYYY-MM-DD): Fix bug #1
+* 0.2.0 (YYYY-MM-DD): Add feature #2
+* 1.0.0 (YYYY-MM-DD): Release version 1.0
+    * 1.1.0 (YYYY-MM-DD): Add feature #3
+        * 1.1.1 (YYYY-MM-DD): Fix bug #4
+```
