@@ -5,6 +5,10 @@
 
 # Create repository
 
+1. Go to <https://github.com/new>
+2. Enter a repository name
+3. Click `Create repository`
+
 # Clone the repository
 
 ```bash
@@ -13,7 +17,8 @@ git clone git@github.com:username/repo.git
 
 # Install Rust
 
-See <https://rustup.rs>.
+1. Go to <https://rustup.rs>
+2. Run the appropriate command or installer for your operating system
 
 # Create a new Rust project
 
@@ -125,6 +130,19 @@ If this breaks your crate (i.e. it fails to compile), it is likely that the upda
 
 Recommend [Helix Editor](https://helix-editor.com) if you like terminal-mode editors like Vi, Vim, Neovim; otherwise [Visual Studio Code](https://code.visualstudio.com/) also works fairly well.
 
+# Commit to git repository
+
+```bash
+git add .
+git commit -m 'Commit message'
+```
+
 # Ready to publish
 
-If you want to share your crate, whether a library, binary, or combination... head over to <https://crates.io>, log in via your GitHub account, create a token, login via `cargo login`, and then run `cargo publish`.
+If you want to share your crate, whether a library, binary, or combination... head over to <https://crates.io>, log in via your GitHub account, create a token, run `cargo login`, paste the token, and then run `cargo publish`.
+
+# Push to GitHub
+
+```bash
+git push
+```
